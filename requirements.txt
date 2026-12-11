@@ -1,0 +1,24 @@
+# pinterest-content-based-recommender
+# Python 3.11+ (tested on 3.11 / 3.12). The 2022 original pinned
+# Python 3.9, TensorFlow 2.9 and JAX 0.3.25; those pins no longer
+# install cleanly in 2026, so this file uses modern minimum versions
+# and keeps the model math unchanged.
+#
+# Install:  pip install -r requirements.txt
+# Colab:    the notebook installs these itself in its first cell;
+#           on Colab, prefer the GPU runtime for training.
+
+jax>=0.4.30
+jaxlib>=0.4.30
+flax>=0.8.0
+optax>=0.2.0
+tensorflow-cpu>=2.16
+absl-py>=2.0
+numpy>=1.26
+pillow>=10.0
+matplotlib>=3.8
+tqdm>=4.66
+
+# Optional: experiment tracking. Training and the notebook both work
+# without it (W&B is off by default; pass --use_wandb to enable).
+wandb>=0.17

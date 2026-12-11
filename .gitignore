@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Data: downloaded images and full STL JSON files are NOT committed
+# (see data/STL-Dataset/README.md). Only the 20-record sample is tracked.
+images/
+data/STL-Dataset/*.json
+!data/STL-Dataset/README.md
+artifacts/
+
+# Model checkpoints and embeddings
+checkpoints/
+*.model
+outputs/*.json
+outputs/*.html
+
+# Weights & Biases
+wandb/
+wandb_logs/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
