@@ -52,7 +52,26 @@ category names, for example `"0027e30879ce3d87f82f699f148bff7e": "dresses"`.
 
 ## Images
 
-Images are **not** in the dataset files, only IDs. Download them with:
+Images are **not** in the dataset files, only IDs. There are two ways
+to get them.
+
+### Option 1: download the pre-fetched images from Weights & Biases (fastest)
+
+The authors uploaded the already-downloaded images as a Weights &
+Biases artifact. This is the shortcut from the original ESRecsys
+instructions, and it skips the slow Pinterest scrape entirely:
+
+```bash
+wandb artifact get building-recsys/recsys-pinterest/shop_the_look:latest
+```
+
+The images land in `./artifacts/shop_the_look:v1`. Use that directory
+as the image directory for training and embeddings, for example
+`--image_dir=./artifacts/shop_the_look:v1`. This needs the `wandb`
+CLI (`pip install wandb`) and a Weights & Biases account / login
+(`wandb login`).
+
+### Option 2: download the images from Pinterest yourself
 
 ```bash
 python3 -m src.fetch_images --input_file=data/STL-Dataset/fashion.json \

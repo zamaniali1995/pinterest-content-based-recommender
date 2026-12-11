@@ -99,6 +99,13 @@ Open `notebooks/shop-the-look-content-based-recommender.ipynb` in Jupyter or Col
 
 ```bash
 # 1. Get the data (see data/STL-Dataset/README.md)
+# Fastest way to get the images: the authors' pre-fetched
+# Weights & Biases artifact (needs the wandb CLI and a W&B login).
+# The images land in ./artifacts/shop_the_look:v1, then use
+# --image_dir=./artifacts/shop_the_look:v1 for training below.
+wandb artifact get building-recsys/recsys-pinterest/shop_the_look:latest
+
+# Or download the images from Pinterest yourself instead:
 python3 -m src.fetch_images --input_file=data/STL-Dataset/fashion.json \
     --output_dir=images/ --max_lines=100000 --sleep_time=5
 
